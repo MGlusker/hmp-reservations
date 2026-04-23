@@ -17,7 +17,7 @@ from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment
 from openpyxl.utils import get_column_letter
 
-from crosswalk import GROUPS, market_to_group_index, district_to_group_index
+from crosswalk import GROUPS, UNRES_GROUPS, all_groups, market_to_group_index, district_to_group_index
 
 BASE = Path(__file__).parent
 DATA = BASE / "data"
@@ -160,7 +160,8 @@ def build_group_totals(year, fec_rows_with_group, reservation_rows):
         gd["reservation"] += r["amount_usd"]
         gd["markets"].add(r["market"])
     # also seed groups that had a reservation (even if 0-matched — shouldn't happen)
-    for g in GROUPS[year]:
+    # includes un-reserved DMA groups too (those will have reservation = 0)
+    for g in all_groups(year):
         gd = group_data.setdefault(g["name"], {"reservation": 0.0, "final": 0.0,
                                                "markets": set(), "districts": set(),
                                                "incumbents": set(), "race_types": set(),
@@ -199,6 +200,21 @@ def compute_pearson_r(xs, ys):
     num = sum((x - mx) * (y - my) for x, y in zip(xs, ys))
     denx = math.sqrt(sum((x - mx) ** 2 for x in xs))
     deny = math.sqrt(sum((y - my) ** 2 for y in ys))
+    if denx == 0 or deny == 0:
+        return None
+    return num / (denx * deny)
+
+
+def compute_weighted_pearson_r(xs, ys, ws):
+    """Weighted Pearson correlation. w_i is each point's weight (e.g., final $)."""
+    if len(xs) < 2 or sum(ws) == 0:
+        return None
+    W = sum(ws)
+    mx = sum(w * x for w, x in zip(ws, xs)) / W
+    my = sum(w * y for w, y in zip(ws, ys)) / W
+    num = sum(w * (x - mx) * (y - my) for w, x, y in zip(ws, xs, ys))
+    denx = math.sqrt(sum(w * (x - mx) ** 2 for w, x in zip(ws, xs)))
+    deny = math.sqrt(sum(w * (y - my) ** 2 for w, y in zip(ws, ys)))
     if denx == 0 or deny == 0:
         return None
     return num / (denx * deny)
@@ -271,7 +287,7 @@ def write_workbook():
         # sort by final desc
         sorted_groups = sorted(gd.items(), key=lambda kv: -kv[1]["final"])
         xs, ys = [], []  # for r²: only include groups with reservation > 0 (i.e. reserved groups)
-        xs_all, ys_all = [], []  # including un-reserved (reservation=0)
+        xs_all, ys_all, ws_all = [], [], []  # including un-reserved (reservation=0)
         for name, v in sorted_groups:
             res = v["reservation"]
             fin = v["final"]
@@ -291,8 +307,10 @@ def write_workbook():
                 ys.append(fin / cycle_fin_total if cycle_fin_total else 0)
             xs_all.append(res / cycle_res_total if cycle_res_total else 0)
             ys_all.append(fin / cycle_fin_total if cycle_fin_total else 0)
+            ws_all.append(fin)  # weight by final $
         r_reserved = compute_pearson_r(xs, ys)
         r_all = compute_pearson_r(xs_all, ys_all)
+        r_weighted = compute_weighted_pearson_r(xs_all, ys_all, ws_all)
         # coverage metric: final spend in groups that had any reservation / total final
         reserved_final = sum(v["final"] for v in gd.values() if v["reservation"] > 0)
         coverage = reserved_final / cycle_fin_total if cycle_fin_total else 0
@@ -303,6 +321,8 @@ def write_workbook():
             "r2_reserved": r_reserved ** 2 if r_reserved is not None else None,
             "r_all": r_all,
             "r2_all": r_all ** 2 if r_all is not None else None,
+            "r_weighted": r_weighted,
+            "r2_weighted": r_weighted ** 2 if r_weighted is not None else None,
             "coverage": coverage,
             "num_groups": len(gd),
         }
@@ -323,8 +343,9 @@ def write_workbook():
     ws.cell(row=start_row + 1, column=1, value="Cycle").font = BOLD
     for col, label in enumerate(
         ["Reservation Total", "Final Total", "Coverage",
-         "R (reserved groups only)", "R² (reserved only)",
-         "R (incl. un-reserved)", "R² (incl. un-reserved)",
+         "R (reserved only)", "R² (reserved only)",
+         "R (all groups)", "R² (all groups)",
+         "R (final-$ weighted)", "R² (final-$ weighted)",
          "# groups"],
         start=2,
     ):
@@ -339,7 +360,9 @@ def write_workbook():
         ws.cell(row=r, column=6, value=s["r2_reserved"] if s["r2_reserved"] is not None else "")
         ws.cell(row=r, column=7, value=s["r_all"] if s["r_all"] is not None else "")
         ws.cell(row=r, column=8, value=s["r2_all"] if s["r2_all"] is not None else "")
-        ws.cell(row=r, column=9, value=s["num_groups"])
+        ws.cell(row=r, column=9, value=s["r_weighted"] if s["r_weighted"] is not None else "")
+        ws.cell(row=r, column=10, value=s["r2_weighted"] if s["r2_weighted"] is not None else "")
+        ws.cell(row=r, column=11, value=s["num_groups"])
         r += 1
 
     # tab 4: Legend
@@ -351,7 +374,7 @@ def write_workbook():
         ("FEC Spend tab", "Final independent expenditures reported by HMP (FEC committee C00495028) for each House district in each cycle. Pulled from FEC bulk independent_expenditure_YYYY.csv. Support = support of a D candidate; Oppose = opposition to R candidate. Total = S + O. DMA Crosswalk = market(s) that cover this district in HMP's early reservations (blank if none)."),
         ("Summary tab", "Per target-group × cycle comparison. A target group = one or more districts sharing early reservation markets. Un-reserved districts (no early market) appear as groups named 'UNRESERVED: XX-NN'."),
         ("Audit flag", "Rows flagged in yellow indicate best-effort classifications needing user confirmation (e.g. cancelled reservations, uncertain incumbent)."),
-        ("Predictivity metrics", "R² between each group's share of that cycle's reservation $ and share of that cycle's final $. Two versions: reserved-only (groups with reservation > 0) and all (including un-reserved). Coverage = share of final $ that landed in groups with any reservation."),
+        ("Predictivity metrics", "Three R² variants between each group's share of that cycle's reservation $ and share of that cycle's final $: (1) reserved-only — only groups with reservation > 0; (2) all groups — includes un-reserved DMA clusters (reservation = 0); (3) final-$ weighted — weighted Pearson where each group's contribution scales with its final $. The weighted version is usually the most defensible single number because it reflects dollar magnitudes. Coverage = share of final $ that landed in groups with any reservation."),
         ("Source links", "Reservation source_link column is blank — fill with URL of the press release or news story that announced each reservation (e.g. Politico Playbook, Punchbowl, HMP press release)."),
         ("FEC filing link", "Each FEC row links to FEC.gov's filtered independent-expenditure view for that committee, district, and cycle."),
         ("Race type", "Offensive = HMP attacking an R-held seat (includes open R seats). Defensive = HMP defending a D-held seat. Open = new seat (post-redistricting) with no prior incumbent."),
@@ -369,12 +392,14 @@ def write_workbook():
     print(f"wrote {OUT_XLSX}")
     print("\nPer-cycle predictivity:")
     for yr, s in per_cycle_stats.items():
-        print(f"  {yr}: reservation=${s['reservation_total']:>12,.0f} "
-              f"final=${s['final_total']:>12,.0f} "
-              f"coverage={s['coverage']:.1%} "
-              f"R²(reserved)={s['r2_reserved']:.3f} "
-              f"R²(all)={s['r2_all']:.3f} "
-              f"groups={s['num_groups']}")
+        def fmt(v): return f"{v:.3f}" if v is not None else " n/a "
+        print(f"  {yr}: res=${s['reservation_total']:>12,.0f} "
+              f"fin=${s['final_total']:>12,.0f} "
+              f"cov={s['coverage']:.1%} "
+              f"R²(res)={fmt(s['r2_reserved'])} "
+              f"R²(all)={fmt(s['r2_all'])} "
+              f"R²(wtd)={fmt(s['r2_weighted'])} "
+              f"n={s['num_groups']}")
 
 
 def style_header(ws, ncols):

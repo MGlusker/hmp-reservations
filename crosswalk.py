@@ -430,6 +430,276 @@ GROUPS = {
 }
 
 
+# Un-reserved DMA groups: districts HMP spent on but with no spring reservation
+# market. Grouped by DMA so the R² analysis treats reserved and un-reserved sides
+# at the same granularity.
+UNRES_GROUPS = {
+    2018: [
+        {'name': 'UNRES Syracuse-Utica', 'markets': [], 'districts': [
+            {'state': 'NY', 'district': '22', 'incumbent_party': 'R', 'incumbent_name': 'Tenney', 'race_type': 'Offensive'},
+            {'state': 'NY', 'district': '24', 'incumbent_party': 'R', 'incumbent_name': 'Katko', 'race_type': 'Offensive'},
+        ]},
+        {'name': 'UNRES Champaign-Springfield', 'markets': [], 'districts': [
+            {'state': 'IL', 'district': '13', 'incumbent_party': 'R', 'incumbent_name': 'Davis', 'race_type': 'Offensive'},
+        ]},
+        {'name': 'UNRES Rochester-Mason City', 'markets': [], 'districts': [
+            {'state': 'MN', 'district': '01', 'incumbent_party': 'D', 'incumbent_name': 'Walz (open)', 'race_type': 'Defensive'},
+        ]},
+        {'name': 'UNRES Cincinnati', 'markets': [], 'districts': [
+            {'state': 'OH', 'district': '01', 'incumbent_party': 'R', 'incumbent_name': 'Chabot', 'race_type': 'Offensive'},
+        ]},
+        {'name': 'UNRES Greensboro', 'markets': [], 'districts': [
+            {'state': 'NC', 'district': '13', 'incumbent_party': 'R', 'incumbent_name': 'Budd', 'race_type': 'Offensive'},
+        ]},
+        {'name': 'UNRES Atlanta', 'markets': [], 'districts': [
+            {'state': 'GA', 'district': '06', 'incumbent_party': 'R', 'incumbent_name': 'Handel', 'race_type': 'Offensive'},
+        ]},
+        {'name': 'UNRES Norfolk', 'markets': [], 'districts': [
+            {'state': 'VA', 'district': '02', 'incumbent_party': 'R', 'incumbent_name': 'Taylor', 'race_type': 'Offensive'},
+        ]},
+        {'name': 'UNRES Duluth', 'markets': [], 'districts': [
+            {'state': 'MN', 'district': '08', 'incumbent_party': 'D', 'incumbent_name': 'Nolan (open)', 'race_type': 'Defensive'},
+        ]},
+        {'name': 'UNRES Charlotte', 'markets': [], 'districts': [
+            {'state': 'NC', 'district': '09', 'incumbent_party': 'R', 'incumbent_name': 'Pittenger (open)', 'race_type': 'Offensive'},
+        ]},
+        {'name': 'UNRES Green Bay-Milwaukee', 'markets': [], 'districts': [
+            {'state': 'WI', 'district': '06', 'incumbent_party': 'R', 'incumbent_name': 'Grothman', 'race_type': 'Offensive'},
+        ]},
+        {'name': 'UNRES Fresno-Bakersfield', 'markets': [], 'districts': [
+            {'state': 'CA', 'district': '21', 'incumbent_party': 'R', 'incumbent_name': 'Valadao', 'race_type': 'Offensive'},
+        ]},
+        {'name': 'UNRES Fargo', 'markets': [], 'districts': [
+            {'state': 'ND', 'district': '00', 'incumbent_party': 'R', 'incumbent_name': 'Cramer (open)', 'race_type': 'Offensive'},
+        ]},
+        {'name': 'UNRES Little Rock', 'markets': [], 'districts': [
+            {'state': 'AR', 'district': '02', 'incumbent_party': 'R', 'incumbent_name': 'Hill', 'race_type': 'Offensive'},
+        ]},
+        {'name': 'UNRES Austin', 'markets': [], 'districts': [
+            {'state': 'TX', 'district': '21', 'incumbent_party': 'R', 'incumbent_name': 'Smith (open)', 'race_type': 'Offensive'},
+            {'state': 'TX', 'district': '31', 'incumbent_party': 'R', 'incumbent_name': 'Carter', 'race_type': 'Offensive'},
+        ]},
+        {'name': 'UNRES Cleveland', 'markets': [], 'districts': [
+            {'state': 'OH', 'district': '07', 'incumbent_party': 'R', 'incumbent_name': 'Gibbs', 'race_type': 'Offensive'},
+            {'state': 'OH', 'district': '14', 'incumbent_party': 'R', 'incumbent_name': 'Joyce', 'race_type': 'Offensive'},
+        ]},
+        {'name': 'UNRES Columbus', 'markets': [], 'districts': [
+            {'state': 'OH', 'district': '12', 'incumbent_party': 'R', 'incumbent_name': 'Tiberi (open)', 'race_type': 'Offensive'},
+        ]},
+        {'name': 'UNRES Harrisburg', 'markets': [], 'districts': [
+            {'state': 'PA', 'district': '10', 'incumbent_party': 'R', 'incumbent_name': 'Perry', 'race_type': 'Offensive'},
+        ]},
+        {'name': 'UNRES Louisville', 'markets': [], 'districts': [
+            {'state': 'IN', 'district': '09', 'incumbent_party': 'R', 'incumbent_name': 'Hollingsworth', 'race_type': 'Offensive'},
+        ]},
+        {'name': 'UNRES Tampa', 'markets': [], 'districts': [
+            {'state': 'FL', 'district': '16', 'incumbent_party': 'R', 'incumbent_name': 'Buchanan', 'race_type': 'Offensive'},
+        ]},
+        {'name': 'UNRES Albuquerque', 'markets': [], 'districts': [
+            {'state': 'NM', 'district': '02', 'incumbent_party': 'R', 'incumbent_name': 'Pearce (open)', 'race_type': 'Offensive'},
+        ]},
+        {'name': 'UNRES Erie', 'markets': [], 'districts': [
+            {'state': 'PA', 'district': '16', 'incumbent_party': 'R', 'incumbent_name': 'Kelly', 'race_type': 'Offensive'},
+        ]},
+        {'name': 'UNRES South Bend', 'markets': [], 'districts': [
+            {'state': 'IN', 'district': '02', 'incumbent_party': 'R', 'incumbent_name': 'Walorski', 'race_type': 'Offensive'},
+        ]},
+        {'name': 'UNRES Portland OR', 'markets': [], 'districts': [
+            {'state': 'WA', 'district': '03', 'incumbent_party': 'R', 'incumbent_name': 'Herrera Beutler', 'race_type': 'Offensive'},
+        ]},
+        {'name': 'UNRES Montana', 'markets': [], 'districts': [
+            {'state': 'MT', 'district': '00', 'incumbent_party': 'R', 'incumbent_name': 'Gianforte', 'race_type': 'Offensive'},
+        ]},
+        {'name': 'UNRES Pittsburgh', 'markets': [], 'districts': [
+            {'state': 'PA', 'district': '17', 'incumbent_party': 'R', 'incumbent_name': 'Rothfus', 'race_type': 'Offensive'},
+        ]},
+        {'name': 'UNRES Philadelphia (NJ-02)', 'markets': [], 'districts': [
+            {'state': 'NJ', 'district': '02', 'incumbent_party': 'R', 'incumbent_name': 'LoBiondo (open)', 'race_type': 'Offensive'},
+        ]},
+        {'name': 'UNRES Charlottesville', 'markets': [], 'districts': [
+            {'state': 'VA', 'district': '05', 'incumbent_party': 'R', 'incumbent_name': 'Garrett (open)', 'race_type': 'Offensive'},
+        ]},
+    ],
+
+    2020: [
+        # NYC DMA cluster — 5 un-reserved districts
+        {'name': 'UNRES NYC cluster', 'markets': [], 'districts': [
+            {'state': 'NY', 'district': '01', 'incumbent_party': 'R', 'incumbent_name': 'Zeldin', 'race_type': 'Offensive'},
+            {'state': 'NY', 'district': '02', 'incumbent_party': 'R', 'incumbent_name': 'King (open)', 'race_type': 'Offensive'},
+            {'state': 'NY', 'district': '11', 'incumbent_party': 'D', 'incumbent_name': 'Rose', 'race_type': 'Defensive'},
+            {'state': 'NJ', 'district': '05', 'incumbent_party': 'D', 'incumbent_name': 'Gottheimer', 'race_type': 'Defensive'},
+            {'state': 'NJ', 'district': '07', 'incumbent_party': 'D', 'incumbent_name': 'Malinowski', 'race_type': 'Defensive'},
+        ]},
+        # LA DMA cluster — 3 un-reserved districts
+        {'name': 'UNRES LA cluster', 'markets': [], 'districts': [
+            {'state': 'CA', 'district': '25', 'incumbent_party': 'R', 'incumbent_name': 'Garcia (special)', 'race_type': 'Offensive'},
+            {'state': 'CA', 'district': '39', 'incumbent_party': 'D', 'incumbent_name': 'Cisneros', 'race_type': 'Defensive'},
+            {'state': 'CA', 'district': '48', 'incumbent_party': 'D', 'incumbent_name': 'Rouda', 'race_type': 'Defensive'},
+        ]},
+        {'name': 'UNRES Salt Lake City', 'markets': [], 'districts': [
+            {'state': 'UT', 'district': '04', 'incumbent_party': 'D', 'incumbent_name': 'McAdams', 'race_type': 'Defensive'},
+        ]},
+        {'name': 'UNRES Syracuse-Utica', 'markets': [], 'districts': [
+            {'state': 'NY', 'district': '22', 'incumbent_party': 'D', 'incumbent_name': 'Brindisi', 'race_type': 'Defensive'},
+            {'state': 'NY', 'district': '24', 'incumbent_party': 'R', 'incumbent_name': 'Katko', 'race_type': 'Offensive'},
+        ]},
+        {'name': 'UNRES Fresno-Bakersfield', 'markets': [], 'districts': [
+            {'state': 'CA', 'district': '21', 'incumbent_party': 'D', 'incumbent_name': 'Cox', 'race_type': 'Defensive'},
+        ]},
+        {'name': 'UNRES Indianapolis', 'markets': [], 'districts': [
+            {'state': 'IN', 'district': '05', 'incumbent_party': 'R', 'incumbent_name': 'Brooks (open)', 'race_type': 'Offensive'},
+        ]},
+        {'name': 'UNRES Champaign-Springfield', 'markets': [], 'districts': [
+            {'state': 'IL', 'district': '13', 'incumbent_party': 'R', 'incumbent_name': 'Davis', 'race_type': 'Offensive'},
+        ]},
+        {'name': 'UNRES Cincinnati', 'markets': [], 'districts': [
+            {'state': 'OH', 'district': '01', 'incumbent_party': 'R', 'incumbent_name': 'Chabot', 'race_type': 'Offensive'},
+        ]},
+        {'name': 'UNRES Grand Rapids', 'markets': [], 'districts': [
+            {'state': 'MI', 'district': '03', 'incumbent_party': 'R', 'incumbent_name': 'Amash (open)', 'race_type': 'Offensive'},
+        ]},
+        {'name': 'UNRES Kalamazoo', 'markets': [], 'districts': [
+            {'state': 'MI', 'district': '06', 'incumbent_party': 'R', 'incumbent_name': 'Upton', 'race_type': 'Offensive'},
+        ]},
+        {'name': 'UNRES Oklahoma City', 'markets': [], 'districts': [
+            {'state': 'OK', 'district': '05', 'incumbent_party': 'D', 'incumbent_name': 'Horn', 'race_type': 'Defensive'},
+        ]},
+        {'name': 'UNRES Charleston', 'markets': [], 'districts': [
+            {'state': 'SC', 'district': '01', 'incumbent_party': 'D', 'incumbent_name': 'Cunningham', 'race_type': 'Defensive'},
+        ]},
+        {'name': 'UNRES Charlottesville', 'markets': [], 'districts': [
+            {'state': 'VA', 'district': '05', 'incumbent_party': 'R', 'incumbent_name': 'Riggleman (primaried)', 'race_type': 'Offensive'},
+        ]},
+        {'name': 'UNRES St. Louis', 'markets': [], 'districts': [
+            {'state': 'MO', 'district': '02', 'incumbent_party': 'R', 'incumbent_name': 'Wagner', 'race_type': 'Offensive'},
+        ]},
+        {'name': 'UNRES Eugene-Medford', 'markets': [], 'districts': [
+            {'state': 'OR', 'district': '04', 'incumbent_party': 'D', 'incumbent_name': 'DeFazio', 'race_type': 'Defensive'},
+        ]},
+        {'name': 'UNRES Grand Junction', 'markets': [], 'districts': [
+            {'state': 'CO', 'district': '03', 'incumbent_party': 'R', 'incumbent_name': 'Tipton (primaried)', 'race_type': 'Offensive'},
+        ]},
+        {'name': 'UNRES Montana', 'markets': [], 'districts': [
+            {'state': 'MT', 'district': '00', 'incumbent_party': 'R', 'incumbent_name': 'Gianforte (open)', 'race_type': 'Offensive'},
+        ]},
+        {'name': 'UNRES Little Rock', 'markets': [], 'districts': [
+            {'state': 'AR', 'district': '02', 'incumbent_party': 'R', 'incumbent_name': 'Hill', 'race_type': 'Offensive'},
+        ]},
+        {'name': 'UNRES Anchorage', 'markets': [], 'districts': [
+            {'state': 'AK', 'district': '00', 'incumbent_party': 'R', 'incumbent_name': 'Young', 'race_type': 'Offensive'},
+        ]},
+        {'name': 'UNRES Chicago', 'markets': [], 'districts': [
+            {'state': 'IL', 'district': '14', 'incumbent_party': 'D', 'incumbent_name': 'Underwood', 'race_type': 'Defensive'},
+        ]},
+        {'name': 'UNRES La Crosse', 'markets': [], 'districts': [
+            {'state': 'WI', 'district': '03', 'incumbent_party': 'D', 'incumbent_name': 'Kind', 'race_type': 'Defensive'},
+        ]},
+        {'name': 'UNRES Charlotte', 'markets': [], 'districts': [
+            {'state': 'NC', 'district': '08', 'incumbent_party': 'R', 'incumbent_name': 'Hudson', 'race_type': 'Offensive'},
+        ]},
+        {'name': 'UNRES Sacramento', 'markets': [], 'districts': [
+            {'state': 'CA', 'district': '04', 'incumbent_party': 'R', 'incumbent_name': 'McClintock', 'race_type': 'Offensive'},
+        ]},
+        {'name': 'UNRES Tampa', 'markets': [], 'districts': [
+            {'state': 'FL', 'district': '15', 'incumbent_party': 'R', 'incumbent_name': 'Spano', 'race_type': 'Offensive'},
+            {'state': 'FL', 'district': '16', 'incumbent_party': 'R', 'incumbent_name': 'Buchanan', 'race_type': 'Offensive'},
+        ]},
+        {'name': 'UNRES Kansas City', 'markets': [], 'districts': [
+            {'state': 'KS', 'district': '03', 'incumbent_party': 'D', 'incumbent_name': 'Davids', 'race_type': 'Defensive'},
+        ]},
+    ],
+
+    2022: [
+        # NYC DMA cluster
+        {'name': 'UNRES NYC cluster', 'markets': [], 'districts': [
+            {'state': 'NJ', 'district': '05', 'incumbent_party': 'D', 'incumbent_name': 'Gottheimer', 'race_type': 'Defensive'},
+            {'state': 'NJ', 'district': '07', 'incumbent_party': 'D', 'incumbent_name': 'Malinowski', 'race_type': 'Defensive'},
+            {'state': 'NJ', 'district': '11', 'incumbent_party': 'D', 'incumbent_name': 'Sherrill', 'race_type': 'Defensive'},
+            {'state': 'NY', 'district': '02', 'incumbent_party': 'R', 'incumbent_name': 'Garbarino', 'race_type': 'Offensive'},
+            {'state': 'NY', 'district': '03', 'incumbent_party': 'D', 'incumbent_name': 'Suozzi (open)', 'race_type': 'Defensive'},
+            {'state': 'NY', 'district': '04', 'incumbent_party': 'D', 'incumbent_name': 'Rice (open)', 'race_type': 'Defensive'},
+            {'state': 'NY', 'district': '18', 'incumbent_party': 'D', 'incumbent_name': 'Ryan', 'race_type': 'Defensive'},
+        ]},
+        {'name': 'UNRES Philadelphia (NJ-03)', 'markets': [], 'districts': [
+            {'state': 'NJ', 'district': '03', 'incumbent_party': 'D', 'incumbent_name': 'Kim', 'race_type': 'Defensive'},
+        ]},
+        {'name': 'UNRES Chicago', 'markets': [], 'districts': [
+            {'state': 'IN', 'district': '01', 'incumbent_party': 'D', 'incumbent_name': 'Mrvan', 'race_type': 'Defensive'},
+            {'state': 'IL', 'district': '06', 'incumbent_party': 'D', 'incumbent_name': 'Casten', 'race_type': 'Defensive'},
+        ]},
+        {'name': 'UNRES Albany', 'markets': [], 'districts': [
+            {'state': 'NY', 'district': '19', 'incumbent_party': 'D', 'incumbent_name': 'Delgado (open)', 'race_type': 'Defensive'},
+        ]},
+        {'name': 'UNRES Syracuse', 'markets': [], 'districts': [
+            {'state': 'NY', 'district': '22', 'incumbent_party': 'O', 'incumbent_name': 'new seat (redistrict)', 'race_type': 'Offensive'},
+        ]},
+        {'name': 'UNRES Rochester NY', 'markets': [], 'districts': [
+            {'state': 'NY', 'district': '25', 'incumbent_party': 'D', 'incumbent_name': 'Morelle', 'race_type': 'Defensive'},
+        ]},
+        {'name': 'UNRES Hartford', 'markets': [], 'districts': [
+            {'state': 'CT', 'district': '05', 'incumbent_party': 'D', 'incumbent_name': 'Hayes', 'race_type': 'Defensive'},
+        ]},
+        {'name': 'UNRES Providence', 'markets': [], 'districts': [
+            {'state': 'RI', 'district': '02', 'incumbent_party': 'D', 'incumbent_name': 'Langevin (open)', 'race_type': 'Defensive'},
+        ]},
+        {'name': 'UNRES Cleveland', 'markets': [], 'districts': [
+            {'state': 'OH', 'district': '13', 'incumbent_party': 'O', 'incumbent_name': 'new seat', 'race_type': 'Offensive'},
+        ]},
+        {'name': 'UNRES Cincinnati', 'markets': [], 'districts': [
+            {'state': 'OH', 'district': '01', 'incumbent_party': 'R', 'incumbent_name': 'Chabot', 'race_type': 'Offensive'},
+        ]},
+        {'name': 'UNRES Toledo', 'markets': [], 'districts': [
+            {'state': 'OH', 'district': '09', 'incumbent_party': 'D', 'incumbent_name': 'Kaptur', 'race_type': 'Defensive'},
+        ]},
+        {'name': 'UNRES Champaign-Springfield', 'markets': [], 'districts': [
+            {'state': 'IL', 'district': '13', 'incumbent_party': 'O', 'incumbent_name': 'new seat (redistrict)', 'race_type': 'Offensive'},
+        ]},
+        {'name': 'UNRES Flagstaff', 'markets': [], 'districts': [
+            {'state': 'AZ', 'district': '02', 'incumbent_party': 'O', 'incumbent_name': 'new seat (redistrict)', 'race_type': 'Offensive'},
+        ]},
+        {'name': 'UNRES Eugene-Medford', 'markets': [], 'districts': [
+            {'state': 'OR', 'district': '04', 'incumbent_party': 'D', 'incumbent_name': 'DeFazio (open)', 'race_type': 'Defensive'},
+        ]},
+        {'name': 'UNRES Portland OR', 'markets': [], 'districts': [
+            {'state': 'WA', 'district': '03', 'incumbent_party': 'R', 'incumbent_name': 'Herrera Beutler (primaried)', 'race_type': 'Offensive'},
+        ]},
+    ],
+
+    2024: [
+        {'name': 'UNRES Cedar Rapids-Quad Cities', 'markets': [], 'districts': [
+            {'state': 'IA', 'district': '01', 'incumbent_party': 'R', 'incumbent_name': 'Miller-Meeks', 'race_type': 'Offensive'},
+            {'state': 'IL', 'district': '17', 'incumbent_party': 'D', 'incumbent_name': 'Sorensen', 'race_type': 'Defensive'},
+        ]},
+        {'name': 'UNRES Montana', 'markets': [], 'districts': [
+            {'state': 'MT', 'district': '00', 'incumbent_party': 'R', 'incumbent_name': 'Zinke', 'race_type': 'Offensive'},
+        ]},
+        {'name': 'UNRES La Crosse', 'markets': [], 'districts': [
+            {'state': 'WI', 'district': '03', 'incumbent_party': 'R', 'incumbent_name': 'Van Orden', 'race_type': 'Offensive'},
+        ]},
+        {'name': 'UNRES Minneapolis', 'markets': [], 'districts': [
+            {'state': 'MN', 'district': '02', 'incumbent_party': 'D', 'incumbent_name': 'Craig', 'race_type': 'Defensive'},
+        ]},
+        {'name': 'UNRES Seattle', 'markets': [], 'districts': [
+            {'state': 'WA', 'district': '08', 'incumbent_party': 'D', 'incumbent_name': 'Schrier', 'race_type': 'Defensive'},
+        ]},
+        {'name': 'UNRES Eugene-Medford', 'markets': [], 'districts': [
+            {'state': 'OR', 'district': '04', 'incumbent_party': 'D', 'incumbent_name': 'Hoyle', 'race_type': 'Defensive'},
+        ]},
+        {'name': 'UNRES Chicago', 'markets': [], 'districts': [
+            {'state': 'IN', 'district': '01', 'incumbent_party': 'D', 'incumbent_name': 'Mrvan', 'race_type': 'Defensive'},
+        ]},
+        {'name': 'UNRES Milwaukee', 'markets': [], 'districts': [
+            {'state': 'WI', 'district': '01', 'incumbent_party': 'R', 'incumbent_name': 'Steil', 'race_type': 'Offensive'},
+        ]},
+    ],
+}
+
+
+def all_groups(cycle):
+    """Return both reserved and un-reserved groups for a cycle."""
+    return GROUPS[cycle] + UNRES_GROUPS.get(cycle, [])
+
+
 def market_to_group_index(cycle):
     """Return dict: market_name -> group object for the given cycle."""
     idx = {}
@@ -440,9 +710,10 @@ def market_to_group_index(cycle):
 
 
 def district_to_group_index(cycle):
-    """Return dict: (state, district) -> list of groups that contain this district."""
+    """Return dict: (state, district) -> list of groups that contain this district.
+    Includes both reserved and un-reserved groups."""
     idx = {}
-    for g in GROUPS[cycle]:
+    for g in all_groups(cycle):
         for d in g['districts']:
             key = (d['state'], d['district'])
             idx.setdefault(key, []).append(g)

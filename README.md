@@ -53,11 +53,16 @@ The full per-cycle crosswalk — including incumbent party, incumbent name, and 
 
 ## Headline finding
 
-| Cycle | Reservation | Final | Coverage | R² (reserved groups) |
-|-------|-------------|-------|----------|----------------------|
-| 2018  | $43M  | $72M  | 82% | 0.45 |
-| 2020  | $52M  | $175M | 48% | 0.09 |
-| 2022  | $86M  | $145M | 72% | 0.42 |
-| 2024  | $146M | $241M | 94% | 0.67 |
+| Cycle | Reservation | Final | Coverage | R² (reserved) | R² (all groups) | R² (final-$ weighted) |
+|-------|-------------|-------|----------|---------------|-----------------|------------------------|
+| 2018  | $43M  | $72M  | 82% | 0.45 | 0.49 | **0.61** |
+| 2020  | $52M  | $175M | 48% | 0.09 | 0.006 | **0.006** |
+| 2022  | $86M  | $145M | 72% | 0.42 | 0.19 | **0.13** |
+| 2024  | $146M | $241M | 94% | 0.66 | 0.66 | **0.87** |
 
-HMP's spring reservations grew dramatically more predictive of final-cycle allocation over time. In 2020 the spring slate skipped major metros (NYC and LA DMAs alone saw ~$36M in final spend with no spring reservation). By 2024, 94% of final dollars landed in markets HMP had already reserved by spring, with an R² of 0.67.
+HMP's spring reservations grew dramatically more predictive of final-cycle allocation over time. In 2020 the spring slate skipped major metros (NYC and LA DMAs alone saw ~$36M in final spend with no spring reservation), collapsing the correlation. By 2024, 94% of final dollars landed in markets HMP had already reserved by spring, and the weighted R² of 0.87 indicates reservations tracked final allocation extremely closely — especially in the highest-dollar clusters.
+
+The three R² variants differ in how they treat un-reserved spending and how they weight groups:
+- **R² (reserved)** — correlation across reserved groups only; ignores the coverage problem.
+- **R² (all groups)** — includes un-reserved DMA clusters (reservation = 0); shows the full picture of what reservations missed.
+- **R² (final-$ weighted)** — weighted Pearson correlation where each group contributes in proportion to its final $. Rewards accuracy on high-dollar clusters. Usually the most defensible single number.
